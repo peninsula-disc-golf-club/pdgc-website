@@ -462,3 +462,10 @@
 [2026-11-25T01:39:37.968Z] {"timestamp":1795570748708,"level":"DEBUG","args":["[vite]","hot updated: /src/components/Footer.tsx"],"stack":null}
 [2026-11-25T01:42:32.083Z] {"timestamp":1795570950344,"level":"DEBUG","args":["[vite]","hot updated: /src/index.css"],"stack":null}
 [2026-11-25T01:42:32.083Z] {"timestamp":1795570950344,"level":"DEBUG","args":["[vite]","hot updated: /src/components/Footer.tsx"],"stack":null}
+[2026-11-28T18:27:36.347Z] {"timestamp":1795890454342,"level":"DEBUG","args":["[Manus] Debug collector initialized (no rrweb, UI events only)"],"stack":null}
+[2026-11-28T18:27:36.347Z] {"timestamp":1795890454834,"level":"DEBUG","args":["[vite] connected."],"stack":null}
+[2026-11-28T18:27:36.347Z] {"timestamp":1795890454897,"level":"INFO","args":["%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools","font-weight:bold"],"stack":null}
+[2026-11-28T18:33:12.342Z] {"timestamp":1795890790527,"level":"DEBUG","args":["[vite]","hot updated: /src/index.css"],"stack":null}
+[2026-11-28T18:33:12.342Z] {"timestamp":1795890790528,"level":"DEBUG","args":["[vite]","hot updated: /src/pages/Events.tsx"],"stack":null}
+[2026-11-28T18:33:12.342Z] {"timestamp":1795890790540,"level":"DEBUG","args":["[vite]","hot updated: /src/pages/Events.tsx"],"stack":null}
+[2026-11-28T18:33:12.342Z] {"timestamp":1795890790540,"level":"DEBUG","args":["[vite]","hot updated: /src/index.css"],"stack":null}

@@ -21,6 +21,7 @@ const categories: Array<{ value: string; label: string }> = [
   { value: "clinic", label: "Clinics" },
   { value: "doubles", label: "Doubles" },
   { value: "volunteer", label: "Volunteer" },
+  { value: "miscellaneous", label: categoryLabels.miscellaneous },
 ];
 
 const eventCategories = new Set(events.map((event) => event.category));
@@ -36,7 +37,8 @@ export default function Events() {
     : events.filter((e) => e.category === activeCategory);
 
   const sections = [
-    { title: "Active Events", events: filtered.filter((event) => !event.hibernating && !event.past), fullWidth: false },
+    { title: "Upcoming Events", events: filtered.filter((event) => event.upcoming), fullWidth: true },
+    { title: "Active Events", events: filtered.filter((event) => !event.upcoming && !event.hibernating && !event.past), fullWidth: false },
     { title: "Hibernating Events", events: filtered.filter((event) => event.hibernating), fullWidth: false },
     { title: "Past Events", events: filtered.filter((event) => event.past), fullWidth: true },
   ].filter((section) => section.events.length > 0);
@@ -157,7 +159,7 @@ export default function Events() {
                           <h3 className="font-display text-lg font-semibold text-evergreen mb-2 group-hover:text-brand-red transition-colors">
                             {event.title}
                           </h3>
-                          <p className="font-body text-sm text-muted-ink line-clamp-2 mb-3">
+                          <p className={`font-body text-sm text-muted-ink mb-3${event.upcoming ? "" : " line-clamp-2"}`}>
                             {event.description}
                           </p>
                           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-auto">

@@ -11,7 +11,7 @@ export interface Event {
   date: string;
   time?: string;
   location: string;
-  category: "tournament" | "league" | "clinic" | "doubles" | "volunteer";
+  category: "tournament" | "league" | "clinic" | "doubles" | "volunteer" | "miscellaneous";
   description: string;
   longDescription: string;
   registrationUrl?: string;
@@ -23,6 +23,7 @@ export interface Event {
   entryFee?: string;
   divisions?: string[];
   image?: string;
+  upcoming?: boolean;
   hibernating?: boolean;
   past?: boolean;
 }
@@ -49,6 +50,20 @@ export interface BlogPost {
 }
 
 export const events: Event[] = [
+  {
+    id: "pdgc-special-event",
+    title: "PDGC Special Event",
+    date: "2026-12-14",
+    time: "5:00 PM – 8:00 PM",
+    location: "Redwood City, CA",
+    category: "miscellaneous",
+    description: "This event will be a unique disc golf experience that will be fun for everyone. More details coming soon...",
+    longDescription: "This event will be a unique disc golf experience that will be fun for everyone. More details coming soon...",
+    entryFee: "Free",
+    registrationUrl: "https://udisc.com/events/pdgc-special-event-h7b55S/about",
+    registrationLabel: "UDisc Event",
+    upcoming: true,
+  },
   {
     id: "spring-league",
     title: "Emerald Hills Weekly League",
@@ -316,6 +331,7 @@ export const categoryColors: Record<string, string> = {
   clinic: "bg-parchment text-ink",
   doubles: "bg-evergreen/10 text-evergreen",
   volunteer: "bg-olive/15 text-evergreen-deep",
+  miscellaneous: "bg-cream text-evergreen",
   news: "bg-brand-red text-white",
   "tournament-recap": "bg-brand-red/10 text-brand-red",
   "course-update": "bg-sage-soft text-evergreen",
@@ -329,6 +345,7 @@ export const categoryLabels: Record<string, string> = {
   clinic: "Clinic",
   doubles: "Doubles",
   volunteer: "Volunteer",
+  miscellaneous: "Miscellaneous",
   news: "News",
   "tournament-recap": "Recap",
   "course-update": "Course Update",
