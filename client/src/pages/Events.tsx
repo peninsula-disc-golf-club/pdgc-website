@@ -1,20 +1,20 @@
 // ============================================================
 // Events Calendar Page — Peninsula Disc Golf Club
 // Design: Outdoor Adventure Editorial
-// Features: Category filter, event cards, calendar view toggle
+// Features: Category filter and event cards
 // ============================================================
 
 import { useState } from "react";
-import { Calendar, MapPin, Clock, Users, DollarSign, ChevronRight, Filter } from "lucide-react";
-import { events, categoryColors, categoryLabels, formatDate, formatShortDate } from "@/lib/data";
+import { MapPin, Clock, DollarSign, ChevronRight, Filter } from "lucide-react";
+import { events, categoryColors, categoryLabels } from "@/lib/data";
 import type { Event } from "@/lib/data";
-import { publicAsset } from "@/lib/utils";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { sitePath } from "@/lib/utils";
 
-const COURSE_IMAGE = publicAsset("images/eh_ctp_hole9.jpg");
+const COURSE_IMAGE = sitePath("images/eh_ctp_hole9.jpg");
 
-const categories: Array<{ value: string; label: string }> = [
+type CategoryFilter = "all" | Event["category"];
+
+const categories: Array<{ value: CategoryFilter; label: string }> = [
   { value: "all", label: "All Events" },
   { value: "tournament", label: "Tournaments" },
   { value: "league", label: "Leagues" },
@@ -26,15 +26,40 @@ const categories: Array<{ value: string; label: string }> = [
 
 const eventCategories = new Set(events.map((event) => event.category));
 const availableCategories = categories.filter(
-  (category) => category.value === "all" || eventCategories.has(category.value as Event["category"]),
+  (category) => category.value === "all" || eventCategories.has(category.value),
 );
 
-export default function Events() {
-  const [activeCategory, setActiveCategory] = useState("all");
+export function EventsHeader() {
+  return (
+    <section
+      className="relative pt-32 pb-16 overflow-hidden"
+      style={{
+        backgroundImage: `url(${COURSE_IMAGE})`,
+        backgroundSize: "cover",
+        backgroundPosition: "bottom 30% center",
+      }}
+    >
+      <div className="absolute inset-0 bg-[oklch(0_0_0/0.50)] backdrop-blur-xs md:hidden" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-b from-evergreen-deep/85 to-evergreen-deep/70" />
+      <div className="relative z-10 container">
+        <div className="md:bg-[oklch(0_0_0/0.40)] md:backdrop-blur-sm rounded-lg p-8 max-w-2xl">
+          <p className="font-mono-brand text-[11px] tracking-widest uppercase text-cream mb-2">Peninsula Disc Golf Club</p>
+          <h1 className="font-display text-5xl font-semibold text-white mb-3">Events</h1>
+          <p className="font-body text-white/70 max-w-xl text-lg">
+            Tournaments, weekly leagues, beginner clinics, and community events — there's always something happening on the Peninsula.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function EventListings() {
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
 
   const filtered = activeCategory === "all"
     ? events
-    : events.filter((e) => e.category === activeCategory);
+    : events.filter((event) => event.category === activeCategory);
 
   const sections = [
     { title: "Upcoming Events", events: filtered.filter((event) => event.upcoming), fullWidth: true },
@@ -44,31 +69,7 @@ export default function Events() {
   ].filter((section) => section.events.length > 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream-soft">
-      <Navbar />
-
-      {/* ── PAGE HEADER ── */}
-      <section
-        className="relative pt-32 pb-16 overflow-hidden"
-        style={{
-          backgroundImage: `url(${COURSE_IMAGE})`,
-          backgroundSize: "cover",
-          backgroundPosition: "bottom 30% center",
-        }}
-      >
-        <div className="absolute inset-0 bg-[oklch(0_0_0/0.50)] backdrop-blur-xs md:hidden" />
-        <div className="absolute inset-0 hidden md:block bg-gradient-to-b from-evergreen-deep/85 to-evergreen-deep/70" />
-        <div className="relative z-10 container">
-          <div className="md:bg-[oklch(0_0_0/0.40)] md:backdrop-blur-sm rounded-lg p-8 max-w-2xl">
-            <p className="font-mono-brand text-[11px] tracking-widest uppercase text-cream mb-2">Peninsula Disc Golf Club</p>
-            <h1 className="font-display text-5xl font-semibold text-white mb-3">Events</h1>
-            <p className="font-body text-white/70 max-w-xl text-lg">
-              Tournaments, weekly leagues, beginner clinics, and community events — there's always something happening on the Peninsula.
-            </p>
-          </div>
-        </div>
-      </section>
-
+    <>
       {/* ── FILTER BAR ── */}
       <div className="sticky top-16 md:top-20 z-40 bg-white border-b border-brand-border shadow-sm">
         <div className="container">
@@ -77,6 +78,8 @@ export default function Events() {
             {availableCategories.map((cat) => (
               <button
                 key={cat.value}
+                type="button"
+                aria-pressed={activeCategory === cat.value}
                 onClick={() => setActiveCategory(cat.value)}
                 className={`flex-shrink-0 px-4 py-1.5 rounded-full font-body text-sm font-bold transition-colors ${
                   activeCategory === cat.value
@@ -97,9 +100,10 @@ export default function Events() {
           {sections.length === 0 ? (
             <div className="text-center py-20">
               <p className="font-display text-2xl text-evergreen mb-3">No events scheduled</p>
-              <p className="font-body text-muted-ink mb-6">There are currently no {activeCategory === "all" ? "" : categoryLabels[activeCategory as keyof typeof categoryLabels]?.toLowerCase()} events scheduled, but there will be events coming soon!</p>
+              <p className="font-body text-muted-ink mb-6">There are currently no {activeCategory === "all" ? "" : categoryLabels[activeCategory]?.toLowerCase()} events scheduled, but there will be events coming soon!</p>
               {activeCategory !== "all" && (
                 <button
+                  type="button"
                   onClick={() => setActiveCategory("all")}
                   className="font-body text-sm text-evergreen hover:underline"
                 >
@@ -193,8 +197,6 @@ export default function Events() {
           )}
         </div>
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 }

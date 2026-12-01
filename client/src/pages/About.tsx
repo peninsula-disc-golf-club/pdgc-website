@@ -1,19 +1,14 @@
 // ============================================================
 // About Page — Peninsula Disc Golf Club
 // Design: Outdoor Adventure Editorial
-// Sections: Mission, Values, History, Board Members, Membership
+// Sections: Mission, Courses, Values, Contact
 // ============================================================
 
-import { useEffect } from "react";
-import { Link } from "wouter";
-import { Heart, TreePine, Users, TrendingUp, ArrowRight, Mail, ExternalLink } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { publicAsset } from "@/lib/utils";
+import { Heart, TreePine, Users, TrendingUp, Mail, ExternalLink } from "lucide-react";
+import { sitePath } from "@/lib/utils";
 
-const ABOUT_IMAGE = publicAsset("images/eh_devin_hole4.jpg");
-const COMMUNITY_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663521680723/4LmVc63AAJJPPDnm7ZNEvC/community-event-D6xB3opW72GX3UimDuQH5d.webp";
-const LOGO_IMAGE = publicAsset("logos/PDGC_Primary_Stacked_FullColor_72ppi.png");
+const ABOUT_IMAGE = sitePath("images/eh_devin_hole4.jpg");
+const LOGO_IMAGE = sitePath("logos/PDGC_Primary_Stacked_FullColor_72ppi.png");
 
 const values = [
   {
@@ -41,7 +36,7 @@ const values = [
 const courses = [
   {
     name: "Emerald Hills Golf Course",
-    image: publicAsset("images/eh-1.jpg"),
+    image: sitePath("images/eh-1.jpg"),
     udiscUrl: "https://udisc.com/courses/emerald-hills-golf-course-GDDQ",
     established: 2015,
     description:
@@ -49,7 +44,7 @@ const courses = [
   },
   {
     name: "Coyote Point Disc Golf Course",
-    image: publicAsset("images/coyote-point-1.jpg"),
+    image: sitePath("images/coyote-point-1.jpg"),
     udiscUrl: "https://udisc.com/courses/coyote-point-disc-golf-course-2TCY",
     established: 2026,
     description:
@@ -57,33 +52,9 @@ const courses = [
   },
 ];
 
-// Initials avatar colors
-const avatarColors = [
-  "bg-evergreen",
-  "bg-brand-red",
-  "bg-evergreen-deep",
-  "bg-brand-red-dark",
-  "bg-olive",
-  "bg-brand-red-dark",
-];
-
-function getInitials(name: string) {
-  return name.split(" ").map((n) => n[0]).join("").toUpperCase();
-}
-
 export default function About() {
-  // Wouter doesn't scroll to hash anchors on client-side navigation,
-  // so handle links like /about#courses manually.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id) return;
-    document.getElementById(id)?.scrollIntoView();
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col bg-cream-soft">
-      <Navbar />
-
+    <main className="flex-1">
       {/* ── PAGE HEADER ── */}
       <section
         className="relative pt-32 pb-16 overflow-hidden"
@@ -230,10 +201,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-
-
-      <Footer />
-    </div>
+    </main>
   );
 }

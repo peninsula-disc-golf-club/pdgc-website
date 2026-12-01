@@ -28,24 +28,17 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: pnpm install --frozen-lockfile
+      - run: pnpm check
       - name: Build site
         env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          VITE_ANALYTICS_ENDPOINT: ${{ vars.VITE_ANALYTICS_ENDPOINT }}
-          VITE_ANALYTICS_WEBSITE_ID: ${{ vars.VITE_ANALYTICS_WEBSITE_ID }}
-        run: |
-          pnpm exec vite build --base "$PAGES_BASE_PATH/"
-
-          # Serve the React entry point for direct requests to each route.
-          for route in about events; do
-            mkdir -p "dist/public/$route"
-            cp dist/public/index.html "dist/public/$route/index.html"
-          done
-          cp dist/public/index.html dist/public/404.html
-          cp -R .well-known dist/public/
+          PUBLIC_ANALYTICS_ENDPOINT: ${{ vars.VITE_ANALYTICS_ENDPOINT }}
+          PUBLIC_ANALYTICS_WEBSITE_ID: ${{ vars.VITE_ANALYTICS_WEBSITE_ID }}
+        run: pnpm build
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist/public
+          path: dist
           include-hidden-files: true
 
   deploy:

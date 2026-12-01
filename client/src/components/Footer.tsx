@@ -4,9 +4,9 @@
 // ============================================================
 
 import { Mail, Facebook, Instagram, ExternalLink } from "lucide-react";
-import { publicAsset } from "@/lib/utils";
+import { sitePath } from "@/lib/utils";
 
-const LOGO_IMAGE = publicAsset(
+const LOGO_IMAGE = sitePath(
   "logos/PDGC_Primary_Stacked_OneColor_White_72ppi.png",
 );
 

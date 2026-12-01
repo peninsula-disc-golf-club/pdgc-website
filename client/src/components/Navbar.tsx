@@ -1,30 +1,22 @@
 // ============================================================
 // Navbar — Peninsula Disc Golf Club
 // Design: Outdoor Adventure Editorial
-// Sticky nav with transparent-to-solid scroll transition
+// Fixed navigation with a mobile disclosure
 // ============================================================
 
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
-import { publicAsset } from "@/lib/utils";
+import { sitePath } from "@/lib/utils";
 
-const LOGO_IMAGE = publicAsset("logos/PDGC_PrimaryHorz_OneColor_White_72ppi.png");
+const LOGO_IMAGE = sitePath("logos/PDGC_PrimaryHorz_OneColor_White_72ppi.png");
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/events", label: "Events" },
-  { href: "/about", label: "About" },
+  { href: sitePath(), label: "Home" },
+  { href: sitePath("events/"), label: "Events" },
+  { href: sitePath("about/"), label: "About" },
 ];
 
-export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [location] = useLocation();
-  const currentPath = location.replace(/\/$/, "") || "/";
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location]);
+export default function Navbar({ currentPath }: { currentPath?: string }) {
+  const activePath = currentPath?.replace(/\/?$/, "/");
 
   return (
     <header
@@ -32,72 +24,69 @@ export default function Navbar() {
     >
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
+        <a href={sitePath()} className="flex items-center gap-2 group">
           <img src={LOGO_IMAGE} alt="Peninsula Disc Golf Club" className="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform" />
-        </Link>
+        </a>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.href}
               href={link.href}
+              aria-current={activePath === link.href ? "page" : undefined}
               className={`px-4 py-2 font-body text-sm font-700 tracking-wide transition-colors rounded-sm relative group ${
-                currentPath === link.href
+                activePath === link.href
                   ? "text-cream"
                   : "text-white/80 hover:text-white"
               }`}
             >
               {link.label}
-              {currentPath === link.href && (
+              {activePath === link.href && (
                 <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-brand-red rounded-full" />
               )}
-            </Link>
+            </a>
           ))}
-          <Link
-            href="/events"
+          <a
+            href={sitePath("events/")}
             className="ml-4 px-5 py-2 bg-brand-red hover:bg-brand-red-dark text-white font-body text-sm font-bold rounded transition-colors"
           >
             Join a Round
-          </Link>
+          </a>
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-white p-2"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-evergreen border-t border-white/10 pb-4">
-          <nav className="container flex flex-col gap-1 pt-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-3 font-body text-base transition-colors border-b border-white/5 ${
-                  currentPath === link.href
-                    ? "text-cream font-bold"
-                    : "text-white/80 hover:text-white"
-                }`}
+        <details className="group md:hidden">
+          <summary className="block cursor-pointer p-2 text-white [&::-webkit-details-marker]:hidden">
+            <span className="sr-only">Toggle menu</span>
+            <Menu className="w-6 h-6 group-open:hidden" />
+            <X className="hidden w-6 h-6 group-open:block" />
+          </summary>
+          <nav className="absolute inset-x-0 top-full bg-evergreen border-t border-white/10 pb-4">
+            <div className="container flex flex-col gap-1 pt-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={activePath === link.href ? "page" : undefined}
+                  className={`px-3 py-3 font-body text-base transition-colors border-b border-white/5 ${
+                    activePath === link.href
+                      ? "text-cream font-bold"
+                      : "text-white/80 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href={sitePath("events/")}
+                className="mt-3 px-5 py-3 bg-brand-red hover:bg-brand-red-dark text-white font-body text-sm font-bold rounded text-center transition-colors"
               >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/events"
-              className="mt-3 px-5 py-3 bg-brand-red hover:bg-brand-red-dark text-white font-body text-sm font-bold rounded text-center transition-colors"
-            >
-              Join a Round
-            </Link>
+                Join a Round
+              </a>
+            </div>
           </nav>
-        </div>
-      )}
+        </details>
+      </div>
     </header>
   );
 }

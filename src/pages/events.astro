@@ -1,0 +1,9 @@
+---
+import EventListings, { EventsHeader } from "@/pages/Events";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Events">
+  <EventsHeader />
+  <EventListings client:load />
+</SiteLayout>

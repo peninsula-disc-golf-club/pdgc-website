@@ -1,31 +1,22 @@
 // ============================================================
 // Home Page — Peninsula Disc Golf Club
 // Design: Outdoor Adventure Editorial
-// Sections: Hero, Stats, Upcoming Events, Mission, Blog Preview, CTA
+// Sections: Hero, Stats
 // ============================================================
 
-import { Link } from "wouter";
 import { ArrowRight, Users, TreePine } from "lucide-react";
-import { categoryColors, categoryLabels } from "@/lib/data";
-import { publicAsset } from "@/lib/utils";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { sitePath } from "@/lib/utils";
 
-const HERO_IMAGE = publicAsset("images/harrison_hole2.jpg");
-const ACTION_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663521680723/4LmVc63AAJJPPDnm7ZNEvC/action-throw-8i7pxpEA3rThZDTMFnR7Xm.webp";
-const COMMUNITY_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663521680723/4LmVc63AAJJPPDnm7ZNEvC/community-event-D6xB3opW72GX3UimDuQH5d.webp";
+const HERO_IMAGE = sitePath("images/harrison_hole2.jpg");
 
 const stats: { icon: typeof Users; value: string; label: string; href?: string }[] = [
   { icon: Users, value: "1,000+", label: "Active Members" },
-  { icon: TreePine, value: "2", label: "Courses", href: "/about#courses" },
+  { icon: TreePine, value: "2", label: "Courses", href: sitePath("about/#courses") },
 ];
 
 export default function Home() {
-
   return (
-    <div className="min-h-screen flex flex-col bg-cream-soft">
-      <Navbar />
-
+    <main className="flex-1">
       {/* ── HERO ── */}
       <section className="relative min-h-screen flex items-end overflow-hidden">
         <div
@@ -48,18 +39,18 @@ export default function Home() {
               A community-driven non-profit bringing players of all skill levels together through tournaments, leagues, clinics, and course stewardship.
             </p>
             <div className="flex flex-wrap gap-4 animate-fade-up animate-fade-up-delay-2">
-              <Link
-                href="/events"
+              <a
+                href={sitePath("events/")}
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-brand-red hover:bg-brand-red-dark text-white font-body font-bold rounded transition-colors text-sm"
               >
                 View Events <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/about"
+              </a>
+              <a
+                href={sitePath("about/")}
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/15 hover:bg-white/25 text-white font-body font-bold rounded transition-colors text-sm backdrop-blur-sm border border-white/20"
               >
                 Our Mission
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -86,13 +77,13 @@ export default function Home() {
               );
               const className = "flex flex-col items-center text-center gap-2";
               return href ? (
-                <Link
+                <a
                   key={label}
                   href={href}
                   className={`${className} group justify-self-center rounded-lg px-6 py-2 hover:bg-white/5 transition-colors`}
                 >
                   {content}
-                </Link>
+                </a>
               ) : (
                 <div key={label} className={className}>
                   {content}
@@ -102,12 +93,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-
-
-
-
-      <Footer />
-    </div>
+    </main>
   );
 }
