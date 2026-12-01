@@ -4,13 +4,14 @@
 // ============================================================
 
 import { Mail, Facebook, Instagram, ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 import { sitePath } from "@/lib/utils";
 
 const LOGO_IMAGE = sitePath(
   "logos/PDGC_Primary_Stacked_OneColor_White_72ppi.png",
 );
 
-export default function Footer() {
+export default function Footer({ logo }: { logo?: ReactNode }) {
   return (
     <footer className="bg-evergreen-deep text-white/80">
       {/* Main footer content */}
@@ -18,11 +19,13 @@ export default function Footer() {
         {/* Brand column */}
         <div>
           <div className="mb-4">
-            <img
-              src={LOGO_IMAGE}
-              alt="Peninsula Disc Golf Club"
-              className="h-32 w-auto"
-            />
+            {logo ?? (
+              <img
+                src={LOGO_IMAGE}
+                alt="Peninsula Disc Golf Club"
+                className="h-32 w-auto"
+              />
+            )}
           </div>
           <p className="font-body text-sm leading-relaxed text-white/60 max-w-xs">
             A non-profit organization dedicated to growing disc golf on the
@@ -96,7 +99,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="container py-4 flex flex-col lg:flex-row items-center lg:justify-between gap-x-6 gap-y-2 text-center lg:text-left font-body text-xs text-white/40">
+        <div className="container py-4 flex flex-col lg:flex-row items-center lg:justify-between gap-x-6 gap-y-2 text-center lg:text-left font-body text-xs text-white/60">
           <p>
             © {new Date().getFullYear()} Peninsula Disc Golf Club. A 501(c)(3)
             Non-Profit Organization.

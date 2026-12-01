@@ -1,7 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { sitePath } from "@/lib/utils";
+import headerLogo from "../../client/public/logos/PDGC_PrimaryHorz_OneColor_White_72ppi.png";
+import footerLogo from "../../client/public/logos/PDGC_Primary_Stacked_OneColor_White_72ppi.png";
 import "@/index.css";
 
 interface Props {
@@ -37,9 +40,28 @@ const analyticsWebsiteId = import.meta.env.PUBLIC_ANALYTICS_WEBSITE_ID;
   </head>
   <body>
     <div class="min-h-screen flex flex-col bg-cream-soft">
-      <Navbar currentPath={Astro.url.pathname} />
+      <Navbar currentPath={Astro.url.pathname}>
+        <Image
+          slot="logo"
+          src={headerLogo}
+          alt={clubName}
+          height={48}
+          densities={[1, 2]}
+          loading="eager"
+          class="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform"
+        />
+      </Navbar>
       <slot />
-      <Footer />
+      <Footer>
+        <Image
+          slot="logo"
+          src={footerLogo}
+          alt={clubName}
+          height={128}
+          densities={[1, 2]}
+          class="h-32 w-auto"
+        />
+      </Footer>
     </div>
   </body>
 </html>

@@ -5,6 +5,7 @@
 // ============================================================
 
 import { Menu, X } from "lucide-react";
+import type { ReactNode } from "react";
 import { sitePath } from "@/lib/utils";
 
 const LOGO_IMAGE = sitePath("logos/PDGC_PrimaryHorz_OneColor_White_72ppi.png");
@@ -15,7 +16,12 @@ const navLinks = [
   { href: sitePath("about/"), label: "About" },
 ];
 
-export default function Navbar({ currentPath }: { currentPath?: string }) {
+interface NavbarProps {
+  currentPath?: string;
+  logo?: ReactNode;
+}
+
+export default function Navbar({ currentPath, logo }: NavbarProps) {
   const activePath = currentPath?.replace(/\/?$/, "/");
 
   return (
@@ -25,7 +31,9 @@ export default function Navbar({ currentPath }: { currentPath?: string }) {
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
         <a href={sitePath()} className="flex items-center gap-2 group">
-          <img src={LOGO_IMAGE} alt="Peninsula Disc Golf Club" className="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform" />
+          {logo ?? (
+            <img src={LOGO_IMAGE} alt="Peninsula Disc Golf Club" className="h-10 md:h-12 w-auto group-hover:scale-105 transition-transform" />
+          )}
         </a>
 
         {/* Desktop Nav */}
