@@ -3,8 +3,7 @@
 // Design: Outdoor Adventure Editorial — Deep evergreen bg
 // ============================================================
 
-import { Link } from "wouter";
-import { Mail, MapPin, Facebook, Instagram } from "lucide-react";
+import { Mail, Facebook, Instagram, ExternalLink } from "lucide-react";
 import { publicAsset } from "@/lib/utils";
 
 const LOGO_IMAGE = publicAsset(
@@ -32,27 +31,21 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Quick Links */}
+        {/* Support */}
         <div>
           <h4 className="font-display font-semibold text-white text-base mb-4">
-            Quick Links
+            Support Us
           </h4>
-          <ul className="space-y-2">
-            {[
-              { href: "/", label: "Home" },
-              { href: "/events", label: "Events" },
-              { href: "/about", label: "About the Club" },
-            ].map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="font-body text-sm text-white/60 hover:text-cream transition-colors"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <a
+            href="https://www.zeffy.com/en-US/donation-form/disc-golf-2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded bg-cream px-5 py-2.5 font-body text-sm font-bold text-brand-red transition-colors hover:bg-cream-soft hover:text-brand-red-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+          >
+            Donate via Zeffy
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
 
         {/* Contact */}
@@ -71,10 +64,10 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-          <div className="mt-5 flex flex-col gap-3">
-            <p className="font-mono-brand text-[10px] tracking-widest uppercase text-white/40">
-              Follow Us
-            </p>
+          <h4 className="mt-5 font-display font-semibold text-white text-base mb-4">
+            Follow Us
+          </h4>
+          <div className="flex flex-col gap-3">
             <div>
               <a
                 href="https://www.facebook.com/groups/peninsuladgc"
