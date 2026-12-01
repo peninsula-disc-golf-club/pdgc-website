@@ -18,6 +18,12 @@ const analyticsWebsiteId = import.meta.env.PUBLIC_ANALYTICS_WEBSITE_ID;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-K86BLNDD"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>{title ? `${title} | ${clubName}` : clubName}</title>
     <meta name="description" content="Peninsula Disc Golf Club — a non-profit community disc golf organization dedicated to growing the sport on the Peninsula." />
