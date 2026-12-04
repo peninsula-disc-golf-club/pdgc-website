@@ -21,7 +21,7 @@ const categories: Array<{ value: CategoryFilter; label: string }> = [
   { value: "clinic", label: "Clinics" },
   { value: "doubles", label: "Doubles" },
   { value: "volunteer", label: "Volunteer" },
-  { value: "miscellaneous", label: categoryLabels.miscellaneous },
+  { value: "collabs", label: categoryLabels.collabs },
 ];
 
 const eventCategories = new Set(events.map((event) => event.category));

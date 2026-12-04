@@ -11,7 +11,7 @@ export interface Event {
   date: string;
   time?: string;
   location: string;
-  category: "tournament" | "league" | "clinic" | "doubles" | "volunteer" | "miscellaneous";
+  category: "tournament" | "league" | "clinic" | "doubles" | "volunteer" | "collabs";
   description: string;
   longDescription: string;
   registrationUrl?: string;
@@ -56,7 +56,7 @@ export const events: Event[] = [
     date: "2026-12-14",
     time: "5:00 PM – 8:00 PM",
     location: "Sports Basement, 202 Walnut St, Redwood City, CA 94063",
-    category: "miscellaneous",
+    category: "collabs",
     description: "Join Peninsula Disc Golf Club and Sports Basement for an indoor putting course, two TechDisc stations where you can see your throw data, and prizes and giveaways. All ages and skill levels are welcome. Bring your own discs or borrow ours. Basementeers get 20% off gear, and other attendees get 11% off. RSVP for free on Eventbrite.",
     longDescription: `Join Peninsula Disc Golf Club and Sports Basement for an evening of indoor disc golf. Play the in-store putting course, then throw into a net at one of two TechDisc stations and see your throw data on the big screen. All ages and skill levels are welcome. Bring your own discs or borrow ours.
 
@@ -335,7 +335,7 @@ export const categoryColors: Record<string, string> = {
   clinic: "bg-parchment text-ink",
   doubles: "bg-evergreen/10 text-evergreen",
   volunteer: "bg-olive/15 text-evergreen-deep",
-  miscellaneous: "bg-cream text-evergreen",
+  collabs: "bg-cream text-evergreen",
   news: "bg-brand-red text-white",
   "tournament-recap": "bg-brand-red/10 text-brand-red",
   "course-update": "bg-sage-soft text-evergreen",
@@ -349,7 +349,7 @@ export const categoryLabels: Record<string, string> = {
   clinic: "Clinic",
   doubles: "Doubles",
   volunteer: "Volunteer",
-  miscellaneous: "Miscellaneous",
+  collabs: "Collabs",
   news: "News",
   "tournament-recap": "Recap",
   "course-update": "Course Update",
