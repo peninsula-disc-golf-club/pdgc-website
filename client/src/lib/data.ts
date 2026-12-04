@@ -52,16 +52,20 @@ export interface BlogPost {
 export const events: Event[] = [
   {
     id: "pdgc-special-event",
-    title: "PDGC Special Event",
+    title: "Disc Golf Night at Sports Basement",
     date: "2026-12-14",
     time: "5:00 PM – 8:00 PM",
-    location: "Redwood City, CA",
+    location: "Sports Basement, 202 Walnut St, Redwood City, CA 94063",
     category: "miscellaneous",
-    description: "This event will be a unique disc golf experience that will be fun for everyone. More details coming soon...",
-    longDescription: "This event will be a unique disc golf experience that will be fun for everyone. More details coming soon...",
+    description: "Join Peninsula Disc Golf Club and Sports Basement for an indoor putting course, two TechDisc stations where you can see your throw data, and prizes and giveaways. All ages and skill levels are welcome. Bring your own discs or borrow ours. Basementeers get 20% off gear, and other attendees get 11% off. RSVP for free on Eventbrite.",
+    longDescription: `Join Peninsula Disc Golf Club and Sports Basement for an evening of indoor disc golf. Play the in-store putting course, then throw into a net at one of two TechDisc stations and see your throw data on the big screen. All ages and skill levels are welcome. Bring your own discs or borrow ours.
+
+Meet club members, pick up playing tips, and ask about local courses and upcoming singles and doubles rounds. There will be prizes and giveaways. Basementeers get 20% off gear, and other attendees get 11% off.
+
+Admission is free. RSVP on Eventbrite to help Sports Basement plan for the event.`,
     entryFee: "Free",
-    registrationUrl: "https://udisc.com/events/pdgc-special-event-h7b55S/about",
-    registrationLabel: "UDisc Event",
+    registrationUrl: "https://www.eventbrite.com/e/indoor-disc-golf-night-at-sports-basement-x-peninsula-disc-golf-club-tickets-2005577189362",
+    registrationLabel: "Free RSVP on Eventbrite",
     upcoming: true,
   },
   {
