@@ -31,7 +31,8 @@ jobs:
       - run: pnpm check
       - name: Build site
         env:
-          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          # Use the public HTTPS origin for crawlable URLs.
+          PAGES_ORIGIN: https://${{ steps.pages.outputs.host }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PUBLIC_ANALYTICS_ENDPOINT: ${{ vars.VITE_ANALYTICS_ENDPOINT }}
           PUBLIC_ANALYTICS_WEBSITE_ID: ${{ vars.VITE_ANALYTICS_WEBSITE_ID }}
